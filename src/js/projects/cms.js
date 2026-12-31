@@ -137,13 +137,13 @@ export function startCmsDemo(root) {
     update();
   }
 
-  part('up').addEventListener('click', () => move(-1));
-  part('down').addEventListener('click', () => move(1));
   // Review can't start while a text field on the page is empty.
   function findEmptyComponent() {
     return pages[page].findIndex((entry) => Object.values(component(entry).fields).some((text) => !text.trim()));
   }
 
+  part('up').addEventListener('click', () => move(-1));
+  part('down').addEventListener('click', () => move(1));
   part('step').addEventListener('click', () => {
     const empty = status[page] === 'Draft' ? findEmptyComponent() : -1;
     if (empty !== -1) {
