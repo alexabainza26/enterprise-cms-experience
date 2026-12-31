@@ -72,6 +72,7 @@ export function startCmsDemo(root) {
   }
 
   function drawStatus() {
+    part('problem').textContent = '';
     part('status').textContent = status[page];
     part('step').textContent = nextStep[status[page]].label;
   }
@@ -138,7 +139,19 @@ export function startCmsDemo(root) {
 
   part('up').addEventListener('click', () => move(-1));
   part('down').addEventListener('click', () => move(1));
+  // Review can't start while a text field on the page is empty.
+  function findEmptyComponent() {
+    return pages[page].findIndex((entry) => Object.values(component(entry).fields).some((text) => !text.trim()));
+  }
+
   part('step').addEventListener('click', () => {
+    const empty = status[page] === 'Draft' ? findEmptyComponent() : -1;
+    if (empty !== -1) {
+      selected = empty;
+      update();
+      part('problem').textContent = `Fill in every field in the ${component(pages[page][empty]).type.toLowerCase()} before sending this page for review.`;
+      return;
+    }
     status[page] = nextStep[status[page]].status;
     drawStatus();
   });

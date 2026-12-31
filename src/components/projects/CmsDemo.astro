@@ -23,6 +23,7 @@
     <div class="flow">
       <p role="status">Status: <strong data-cms="status"></strong></p>
       <button type="button" data-cms="step"></button>
+      <p class="problem" data-cms="problem" role="alert"></p>
     </div>
   </div>
 </div>
@@ -69,9 +70,12 @@
   .editor label { display: grid; gap: .35rem; font-size: .9375rem; font-weight: 600; }
   .editor :is(input, textarea) { width: 100%; min-height: 2.75rem; padding: .55rem .7rem; border: 1px solid #64748b; border-radius: .25rem; background: #fff; color: #111827; font: 400 1rem/1.45 var(--font); resize: vertical; }
   .editor .shared { padding: .75rem; background: #eaeefc; font-size: .9375rem; }
-  .editor .move { display: flex; gap: .5rem; }
+  .editor .move { display: flex; flex-wrap: wrap; gap: .5rem; }
   .editor :is(.move, .flow) button { min-height: 2.75rem; padding: .4rem .8rem; border: 1px solid #64748b; border-radius: .25rem; background: #fff; color: #111827; }
   .editor .move button:disabled { border-color: #e2e8f0; color: #64748b; }
+  /* Taken out of the layout while empty, so it adds no gap. */
+  .editor .problem:empty { position: absolute; }
+  .editor .problem { color: #b42318; font-size: .9375rem; }
   .editor .flow { display: grid; gap: .6rem; margin-top: auto; padding-top: 1rem; border-top: 1px solid #e2e8f0; }
   .editor .flow button { border-color: #3b5bdb; background: #3b5bdb; color: #fff; font-weight: 600; }
   .editor .flow button:hover { background: #2c46b0; }
