@@ -1,0 +1,43 @@
+---
+import { Font } from 'astro:assets';
+import Demo from '../components/projects/CmsDemo.astro';
+import '../css/tokens.css';
+import '../css/base.css';
+import '../css/layout.css';
+
+const title = 'Enterprise CMS Experience Demo';
+const description = 'On a large website, the same information often appears on many pages. In this small editor, one edit to a shared component updates all of them.';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" href="data:," />
+    <Font cssVariable="--font-space-grotesk" preload />
+    <Font cssVariable="--font-inter" preload />
+    <title>{title}</title>
+  </head>
+  <body>
+    <main>
+      <header class="page-intro shell">
+        <h1>{title}</h1>
+        <p class="page-summary">{description}</p>
+      </header>
+      <section class="demo on-dark" aria-labelledby="demo-title">
+        <div class="shell">
+          <h2 class="visually-hidden" id="demo-title">Interactive demo</h2>
+          <Demo />
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
+
+<style>
+  .demo { padding-block: clamp(1.5rem, 4vw, 3.5rem); }
+  .demo :global(.demo-caption) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 2rem; margin-bottom: 1.25rem; color: var(--muted); }
+  .demo :global(noscript p) { margin-bottom: 1.25rem; }
+</style>

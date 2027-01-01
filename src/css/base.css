@@ -1,0 +1,58 @@
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 var(--type-body)/1.65 var(--font);
+}
+
+h1, h2, h3, p, dl, dd, figure { margin: 0; }
+
+h1, h2, h3 {
+  font-family: var(--display);
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--type-title); line-height: 1.04; letter-spacing: -.04em; }
+h2 { font-size: var(--type-heading); line-height: 1.08; letter-spacing: -.035em; }
+h3 { font-size: var(--type-subheading); line-height: 1.25; letter-spacing: -.02em; }
+p { text-wrap: pretty; }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+button { font: inherit; cursor: pointer; }
+button:disabled { cursor: default; }
+img, svg { display: block; max-width: 100%; height: auto; }
+img { border-radius: var(--radius-image); }
+
+:focus-visible { outline: 3px solid var(--link); outline-offset: 4px; }
+main { flex: 1 0 auto; }
+main:focus { outline: none; }
+::selection { background: var(--accent); color: var(--on-accent); }
+
+/* Phones with very large text. Long words may break so that nothing leaves the screen. */
+@media (width < 18rem) {
+  :root { --type-hero: 2rem; }
+  body { overflow-wrap: anywhere; }
+  h1, h2, h3 { hyphens: auto; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  @view-transition { navigation: auto; }
+
+  /* Without this, Firefox ignores clicks until the fade between pages ends. */
+  ::view-transition { pointer-events: none; }
+
+  ::view-transition-old(root), ::view-transition-new(root) {
+    animation-duration: var(--motion-standard);
+    animation-timing-function: var(--ease);
+  }
+}

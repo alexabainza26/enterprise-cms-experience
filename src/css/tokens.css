@@ -1,0 +1,73 @@
+/* Color, type, spacing and motion values. Change the look of the site here. */
+:root {
+  /* Brand palette. The role tokens below are built from these. */
+  --midnight: #111827;
+  --off-white: #f8fafc;
+  --electric-blue: #3b5bdb;
+  --slate: #64748b;
+  --light-border: #e2e8f0;
+  --white: #fff;
+
+  /* Roles that stay the same on light and dark backgrounds. */
+  --accent: var(--electric-blue);
+  --accent-hover: #2c46b0;
+  --on-accent: var(--white);
+
+  --font: var(--font-inter);
+  --display: var(--font-space-grotesk);
+  --type-hero: clamp(2.75rem, 7.4vw, 7rem);
+  --type-title: clamp(2.35rem, 4.6vw, 4rem);
+  --type-heading: clamp(2rem, 3.4vw, 3rem);
+  --type-subheading: clamp(1.375rem, 1.7vw, 1.5rem);
+  --type-lead: 1.125rem;
+  --type-body: 1.0625rem;
+  --type-nav: .9375rem;
+  --type-small: .875rem;
+
+  --gutter: clamp(1.25rem, 4.5vw, 4rem);
+  --shell: 88rem;
+  --space-section: clamp(4.5rem, 9vw, 8rem);
+  --space-block: clamp(2rem, 4vw, 3.5rem);
+  --radius: .75rem;
+  --radius-control: .375rem;
+  --radius-image: 20px;
+  --target-size: 2.75rem;
+
+  --motion-quick: 160ms;
+  --motion-standard: 280ms;
+  --ease: cubic-bezier(.16, .84, .3, 1);
+}
+
+/* Light is the default theme. */
+:root {
+  color-scheme: light;
+  --bg: var(--off-white);
+  --surface: var(--white);
+  --surface-raised: #eef2f7;
+  --text: var(--midnight);
+  --muted: var(--slate); /* Passes 4.5:1 on --bg and --surface. Avoid it on --surface-raised. */
+  --border: var(--light-border);
+  --control-border: var(--slate);
+  --link: var(--electric-blue);
+  --link-hover: var(--accent-hover);
+  --error: #b42318;
+}
+
+/* The dark theme and the Midnight sections share one set of values. */
+:root[data-theme='dark'], .on-dark {
+  color-scheme: dark;
+  --bg: var(--midnight);
+  --surface: #1a2335;
+  --surface-raised: #253046;
+  --text: var(--off-white);
+  --muted: #aab6c8;
+  --border: #2d394e;
+  --control-border: #74839a;
+  --link: #a3b4ff;
+  --link-hover: #c5d0ff;
+  --error: #ffb4a8;
+}
+
+/* In the dark theme, Midnight sections step down so they still read as a change of surface. */
+:root[data-theme='dark'] .on-dark { --bg: #0b1120; }
+.on-dark { background: var(--bg); color: var(--text); }
